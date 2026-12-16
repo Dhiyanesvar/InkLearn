@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="InkLearn — a cinematic, welcoming community to read, write, learn and collaborate.">
+  <meta name="theme-color" content="#211b18">
+
+  <title>InkLearn | Creative Writing Community</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <!-- ================= AUTHENTICATION ================= -->
+
+  <section id="authScreen" class="auth-screen">
+
+    <div class="auth-art">
+
+      <div class="brand brand-light">
+        <span class="brand-mark">i</span> InkLearn
+      </div>
+
+      <div class="auth-message">
+        <p class="eyebrow">A COMMUNITY FOR EVERY VOICE</p>
+
+        <h1>Your next chapter<br>starts with a sentence.</h1>
+
+        <p>
+          Learn from great writers. Share your work.
+          Create something together.
+        </p>
+      </div>
+
+      <div class="auth-quote">
+        “Every writer begins somewhere.”
+      </div>
+
+    </div>
+
+
+    <div class="auth-panel">
+
+      <div class="auth-form-wrap">
+
+        <div class="brand auth-brand">
+          <span class="brand-mark">i</span> InkLearn
+        </div>
+
+        <p class="eyebrow" id="authEyebrow">WELCOME BACK</p>
+
+        <h2 id="authTitle">Sign in to InkLearn</h2>
+
+        <p class="muted" id="authSubtitle">
+          Continue your writing journey.
+        </p>
+
+
+        <form id="authForm" autocomplete="on">
+
+          <label id="nameLabel" class="hidden">
+            Display name
+
+            <input
+              id="authName"
+              name="name"
+              type="text"
+              placeholder="Your name"
+              autocomplete="name"
+              maxlength="40">
+          </label>
+
+
+          <label>
+            Email address
+
+            <input
+              id="authEmail"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              inputmode="email"
+              required>
+          </label>
+
+
+          <label>
+            Password
+
+            <input
+              id="authPassword"
+              name="password"
+              type="password"
+              placeholder="At least 6 characters"
+              minlength="6"
+              autocomplete="current-password"
+              required>
+          </label>
+
+
+          <button
+            class="btn btn-primary full"
+            id="authSubmit"
+            type="submit">
+
+            Sign in
+
+          </button>
+
+        </form>
+
+
+        <p class="auth-switch">
+
+          <span id="authSwitchText">New to InkLearn?</span>
+
+          <button
+            id="authSwitch"
+            class="text-button"
+            type="button">
+
+            Create an account
+
+          </button>
+
+        </p>
+
+
+        <p class="tiny muted">
+          Prototype note: accounts are stored only in this browser.
+          Do not use a real password.
+        </p>
+
+
+        <p
+          id="authMessage"
+          class="form-message"
+          role="status">
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ================= MAIN APPLICATION ================= -->
+
+  <div id="app" class="app-shell hidden">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <a class="brand" href="#" data-page="home">
+
+        <span class="brand-mark">i</span> InkLearn
+
+      </a>
+
+
+      <div class="side-label">YOUR SPACE</div>
+
+
+      <nav id="sideNav" aria-label="Main navigation">
+
+
+        <button class="nav-item active" data-page="home">
+          <span>⌂</span> Home
+        </button>
+
+
+        <button class="nav-item" data-page="explore">
+          <span>⌕</span> Explore
+        </button>
+
+
+        <button class="nav-item" data-page="write">
+          <span>✎</span> Write
+        </button>
+
+
+        <button class="nav-item" data-page="workshop">
+          <span>✧</span> Writer's Workshop
+        </button>
+
+
+        <button class="nav-item" data-page="cowrite">
+          <span>↗</span> Co-Write
+        </button>
+
+
+        <button class="nav-item" data-page="learn">
+          <span>▤</span> Learn
+        </button>
+
+
+        <button class="nav-item" data-page="contests">
+          <span>🏆</span> Contests
+        </button>
+
+
+        <button class="nav-item" data-page="league">
+          <span>☆</span> Writers' League
+        </button>
+
+
+        <button class="nav-item" data-page="earnings">
+          <span>◈</span> Creator Opportunities
+        </button>
+
+
+        <button class="nav-item" data-page="profile">
+          <span>◉</span> Writer Profile
+        </button>
+
+
+      </nav>
+
+
+
+      <div class="sidebar-bottom">
+
+        <button id="themeToggle" class="nav-item" type="button">
+          <span>◐</span> Toggle theme
+        </button>
+
+
+        <button id="logoutBtn" class="nav-item" type="button">
+          <span>⇥</span> Sign out
+        </button>
+
+
+        <div class="mini-user">
+
+          <div class="avatar" id="sideAvatar">A</div>
+
+          <div>
+            <strong id="sideName">Writer</strong>
+            <small>Student writer</small>
+          </div>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-area" id="mainContent">
+
+
+      <!-- TOP BAR -->
+
+      <header class="topbar">
+
+        <div>
+
+          <span class="eyebrow">YOUR CREATIVE SPACE</span>
+
+          <h2 id="pageHeading">Good evening</h2>
+
+        </div>
+
+
+        <div class="top-actions">
+
+          <button
+            class="icon-button"
+            id="topTheme"
+            type="button"
+            aria-label="Toggle theme">
+
+            ◐
+
+          </button>
+
+
+          <!-- CLICKABLE AUTHOR PROFILE BUTTON -->
+
+          <button
+            class="avatar profile-shortcut"
+            id="topAvatar"
+            type="button"
+            data-page="profile"
+            aria-label="Open your author profile"
+            title="View author profile">
+
+            A
+
+          </button>
+
+        </div>
+
+      </header>
+
+
+
+      <!-- ================= HOME PAGE ================= -->
+
+      <section id="page-home" class="page active">
+
+
+        <div class="welcome-card">
+
+          <div>
+
+            <p class="eyebrow">WELCOME TO INKLEARN</p>
+
+            <h1>
+              Every great writer<br>
+              starts somewhere.
+            </h1>
+
+            <p>
+              Learn a little. Write a little. Grow every day.
+            </p>
+
+
+            <button class="btn btn-dark" data-go="write">
+
+              Start writing <span>→</span>
+
+            </button>
+
+          </div>
+
+
+          <div class="welcome-decoration">✍</div>
+
+
+          <button
+            class="scroll-down"
+            id="scrollToJourney"
+            type="button"
+            aria-label="Scroll down to your writing dashboard"
+            title="Scroll to your writing dashboard">
+
+            ↓
+
+          </button>
+
+        </div>
+
+
+
+        <!-- WRITING STATISTICS -->
+
+        <div class="section-heading" id="journeySection">
+
+          <div>
+
+            <p class="eyebrow">YOUR JOURNEY</p>
+
+            <h2>Your writing at a glance</h2>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="stats-grid">
+
+
+          <article class="stat-card">
+
+            <span>Published works</span>
+
+            <strong id="statWorks">0</strong>
+
+            <small>Your words, out in the world</small>
+
+          </article>
+
+
+
+          <article class="stat-card">
+
+            <span>Words written</span>
+
+            <strong id="statWords">0</strong>
+
+            <small>Every word counts</small>
+
+          </article>
+
+
+
+          <article class="stat-card">
+
+            <span>Suggestions received</span>
+
+            <strong id="statSuggestions">0</strong>
+
+            <small>Ideas to help you improve</small>
+
+          </article>
+
+
+
+          <article class="stat-card">
+
+            <span>Achievements</span>
+
+            <strong id="statBadges">0</strong>
+
+            <small>Milestones earned</small>
+
+          </article>
+
+
+        </div>
+
+
+
+        <!-- DAILY PROMPT AND WORD OF THE DAY -->
+
+        <div class="two-column">
+
+
+          <article class="panel">
+
+            <div class="panel-heading">
+
+              <div>
+
+                <p class="eyebrow">TODAY'S PROMPT</p>
+
+                <h3 id="dailyPrompt">
+                  A letter you never sent
+                </h3>
+
+              </div>
+
+              <span class="pill">Daily challenge</span>
+
+            </div>
+
+
+            <p class="muted">
+              Write a short piece inspired by this prompt.
+              It can be a poem, a scene or a story.
+            </p>
+
+
+            <button class="btn btn-outline" data-go="write">
+
+              Write from this prompt
+
+            </button>
+
+          </article>
+
+
+
+          <article class="panel">
+
+            <p class="eyebrow">WORD OF THE DAY</p>
+
+            <h3 id="wordToday">Serendipity</h3>
+
+            <p id="wordMeaning" class="muted">
+              The occurrence of a fortunate discovery by chance.
+            </p>
+
+          </article>
+
+
+        </div>
+
+
+
+        <!-- COMMUNITY FEED -->
+
+        <div class="section-heading">
+
+          <div>
+
+            <p class="eyebrow">FROM THE COMMUNITY</p>
+
+            <h2>Recent writing</h2>
+
+          </div>
+
+
+          <button class="text-button" data-go="explore">
+
+            Explore all →
+
+          </button>
+
+        </div>
+
+
+        <div id="homeFeed" class="work-grid"></div>
+
+
+      </section>
+
+
+
+      <!-- ================= EXPLORE PAGE ================= -->
+
+      <section id="page-explore" class="page">
+
+
+        <div class="page-intro">
+
+          <p class="eyebrow">FIND YOUR NEXT READ</p>
+
+          <h1>Explore writing</h1>
+
+          <p class="muted">
+            Discover stories, poems, essays and new voices.
+          </p>
+
+        </div>
+
+
+
+        <div class="toolbar">
+
+
+          <input
+            id="exploreSearch"
+            type="search"
+            aria-label="Search writing"
+            placeholder="Search titles, writers or topics...">
+
+
+          <select
+            id="typeFilter"
+            aria-label="Filter by writing type">
+
+            <option value="All">All types</option>
+            <option>Story</option>
+            <option>Poem</option>
+            <option>Blog</option>
+            <option>Essay</option>
+            <option>Novel chapter</option>
+
+          </select>
+
+
+          <select
+            id="genreFilter"
+            aria-label="Filter by genre">
+
+            <option value="All">All genres</option>
+            <option>Fiction</option>
+            <option>Romance</option>
+            <option>Fantasy</option>
+            <option>Mystery</option>
+            <option>Personal</option>
+            <option>Poetry</option>
+            <option>Other</option>
+
+          </select>
+
+
+        </div>
+
+
+        <div id="exploreFeed" class="work-grid"></div>
+
+
+      </section>
+
+
+
+      <!-- ================= WRITING STUDIO ================= -->
+
+      <section id="page-write" class="page">
+
+
+        <div class="page-intro">
+
+          <p class="eyebrow">THE PAGE IS YOURS</p>
+
+          <h1>Writing studio</h1>
+
+          <p class="muted">
+            Create something original. Save a draft or share it with the community.
+          </p>
+
+        </div>
+
+
+
+        <form id="writeForm" class="panel editor">
+
+
+          <div class="form-grid">
+
+
+            <label>
+
+              Title
+
+              <input
+                id="workTitle"
+                maxlength="100"
+                placeholder="Give your work a title"
+                required>
+
+            </label>
+
+
+
+            <label>
+
+              Type
+
+              <select id="workType">
+
+                <option>Story</option>
+                <option>Poem</option>
+                <option>Blog</option>
+                <option>Essay</option>
+                <option>Novel chapter</option>
+
+              </select>
+
+            </label>
+
+
+
+            <label>
+
+              Genre
+
+              <select id="workGenre">
+
+                <option>Fiction</option>
+                <option>Romance</option>
+                <option>Fantasy</option>
+                <option>Mystery</option>
+                <option>Personal</option>
+                <option>Poetry</option>
+                <option>Other</option>
+
+              </select>
+
+            </label>
+
+
+          </div>
+
+
+
+          <label>
+
+            Your writing
+
+            <textarea
+              id="workBody"
+              rows="13"
+              maxlength="30000"
+              aria-label="Your writing"
+              placeholder="Start with a sentence..."
+              required></textarea>
+
+          </label>
+
+
+
+          <div class="editor-footer">
+
+
+            <span id="wordCount" class="muted">
+              0 words
+            </span>
+
+
+            <div class="button-row">
+
+
+              <button
+                type="button"
+                id="saveDraft"
+                class="btn btn-outline">
+
+                Save draft
+
+              </button>
+
+
+              <button
+                type="submit"
+                class="btn btn-primary">
+
+                Publish work
+
+              </button>
+
+
+            </div>
+
+          </div>
+
+
+          <p
+            id="writeMessage"
+            class="form-message"
+            role="status"></p>
+
+
+        </form>
+
+
+
+        <!-- SAVED DRAFTS -->
+
+        <div class="panel draft-panel">
+
+
+          <div class="panel-heading">
+
+            <h3>Your drafts</h3>
+
+            <span class="pill" id="draftCount">0 saved</span>
+
+          </div>
+
+
+          <div id="draftList" class="draft-list"></div>
+
+
+        </div>
+
+
+      </section>
+
+
+
+      <!-- ================= WRITER'S WORKSHOP ================= -->
+
+      <section id="page-workshop" class="page">
+
+
+        <div class="page-intro">
+
+          <p class="eyebrow">KIND, CONSTRUCTIVE FEEDBACK</p>
+
+          <h1>Writer's Workshop</h1>
+
+          <p class="muted">
+            Help another writer grow. Receive suggestions on your own work.
+          </p>
+
+        </div>
+
+
+
+        <div class="notice">
+
+          <strong>Workshop guideline</strong>
+
+          <span>
+            Be specific and respectful.
+            Suggest improvements; never overwrite another author's work.
+          </span>
+
+        </div>
+
+
+
+        <div class="two-column workshop-columns">
+
+
+          <article class="panel">
+
+            <div class="panel-heading">
+
+              <h3>Community writing</h3>
+
+              <span class="pill">Give feedback</span>
+
+            </div>
+
+
+            <div id="workshopFeed"></div>
+
+          </article>
+
+
+
+          <article class="panel">
+
+            <div class="panel-heading">
+
+              <h3>Suggestions for you</h3>
+
+              <span class="pill">Your inbox</span>
+
+            </div>
+
+
+            <div id="suggestionInbox"></div>
+
+          </article>
+
+
+        </div>
+
+
+      </section>
+
+
+
+      <!-- ================= CO-WRITE ================= -->
+
+      <section id="page-cowrite" class="page">
+
+
+        <div class="page-intro">
+
+          <p class="eyebrow">MAKE SOMETHING TOGETHER</p>
+
+          <h1>Co-Write</h1>
+
+          <p class="muted">
+            Find collaborators, build stories together and credit every contributor.
+          </p>
+
+        </div>
+
+
+
+        <form id="coWriteForm" class="panel compact-form">
+
+
+          <h3>Start a collaboration</h3>
+
+
+
+          <div class="form-grid">
+
+
+            <label>
+
+              Project title
+
+              <input
+                id="coTitle"
+                placeholder="e.g. The City After Rain"
+                required>
+
+            </label>
+
+
+
+            <label>
+
+              Type
+
+              <select id="coType">
+
+                <option>Story</option>
+                <option>Poem</option>
+                <option>Novel</option>
+                <option>Essay</option>
+                <option>Screenplay</option>
+
+              </select>
+
+            </label>
+
+
+          </div>
+
+
+
+          <label>
+
+            What are you creating together?
+
+            <textarea
+              id="coDescription"
+              rows="3"
+              maxlength="1200"
+              placeholder="Describe your idea and the kind of collaborator you need..."
+              required></textarea>
+
+          </label>
+
+
+
+          <button class="btn btn-primary" type="submit">
+
+            Publish collaboration call
+
+          </button>
+
+
+          <p id="coMessage" class="form-message"></p>
+
+
+        </form>
+
+
+
+        <div class="two-column">
+
+
+          <article class="panel">
+
+            <h3>Open collaborations</h3>
+
+            <div id="coProjectList"></div>
+
+          </article>
+
+
+
+          <article class="panel">
+
+            <h3>Your collaboration requests</h3>
+
+            <div id="coRequestList"></div>
+
+          </article>
+
+
+        </div>
+
+
+
+        <p class="tiny muted">
+          Prototype note: collaboration requests and credits are stored in this browser only.
+          A real shared editor requires a backend and live collaboration service.
+        </p>
+
+
+      </section>
+
+
+
+      <!-- ================= LEARNING PAGE ================= -->
+
+      <section id="page-learn" class="page">
+
+
+        <div class="page-intro">
+
+          <p class="eyebrow">LEARN FROM THE GREATS</p>
+
+          <h1>InkLearn Masterclass</h1>
+
+          <p class="muted">
+            Study writing techniques, then practise them in your own voice.
+          </p>
+
+        </div>
+
+
+
+        <div class="notice">
+
+          <strong>Learn → Practise → Publish → Improve</strong>
+
+          <span>
+            Lessons are inspired by literary techniques,
+            not attempts to copy an author's exact style.
+          </span>
+
+        </div>
+
+
+
+        <div id="lessonGrid" class="lesson-grid"></div>
+
+
+
+        <article class="panel exercise-panel">
+
+
+          <p class="eyebrow">PRACTISE WHAT YOU LEARN</p>
+
+          <h3>Today's exercise: Show, don't simply tell</h3>
+
+
+          <p class="muted">
+            Rewrite “Maya was nervous” using an action,
+            a detail or a sensory description.
+          </p>
+
+
+          <textarea
+            id="lessonExercise"
+            rows="3"
+            placeholder="Write your version here..."></textarea>
+
+
+          <button
+            id="saveExercise"
+            class="btn btn-primary"
+            type="button">
+
+            Save exercise
+
+          </button>
+
+
+          <p id="exerciseMessage" class="form-message"></p>
+
+
+        </article>
+
+
+
+        <div class="panel">
+
+
+          <div class="panel-heading">
+
+            <h3>Mentorship corner</h3>
+
+            <span class="pill">Community learning</span>
+
+          </div>
+
+
+          <p class="muted">
+            Experienced writers can volunteer as mentors.
+            In this prototype, register your interest below.
+          </p>
+
+
+          <button
+            id="mentorInterest"
+            class="btn btn-outline"
+            type="button">
+
+            I'm interested in mentoring
+
+          </button>
+
+
+          <span id="mentorStatus" class="muted"></span>
+
+
+        </div>
+
+
+      </section>
+
+
+
+      <!-- ================= CONTESTS ================= -->
+
+      <section id="page-contests" class="page">
+
+
+        <div class="page-intro">
+
+          <p class="eyebrow">PUT YOUR CREATIVITY TO THE TEST</p>
+
+          <h1>Literary contests</h1>
+
+          <p class="muted">
+            Take part, experiment with new ideas and celebrate every voice.
+          </p>
+
+        </div>
+
+
+
+        <div class="notice">
+
+          <strong>Fair competition matters</strong>
+
+          <span>
+            Popularity alone does not decide winners.
+            Entries should be judged on originality, craft and the contest criteria.
+          </span>
+
+        </div>
+
+
+
+        <div id="contestGrid" class="contest-grid"></div>
+
+
+
+        <div class="panel">
+
+          <h3>Contest guidelines</h3>
+
+
+          <ul class="guideline-list">
+
+            <li>
+              Submit only work you created or have permission to submit.
+            </li>
+
+            <li>
+              Read the theme, deadline and eligibility rules before entering.
+            </li>
+
+            <li>
+              Judging criteria and prize details must be published before submissions open.
+            </li>
+
+            <li>
+              Cash prizes are not active in this demo;
+              real payouts require age, payment and legal checks.
+            </li>
+
+          </ul>
+
+        </div>
+
+
+      </section>
+
+
+
+      <!-- ================= WRITERS' LEAGUE ================= -->
+
+      <section id="page-league" class="page">
+
+
+        <div class="page-intro">
+
+          <p class="eyebrow">CELEBRATE PROGRESS</p>
+
+          <h1>Writers' League</h1>
+
+          <p class="muted">
+            Recognition for thoughtful writing, helpful feedback and teamwork.
+          </p>
+
+        </div>
+
+
+
+        <div class="two-column">
+
+
+          <article class="panel">
+
+            <p class="eyebrow">COMMUNITY CHOICE</p>
+
+            <h3>Reader engagement</h3>
+
+            <p class="muted">
+              Highlights genuine reading and interaction.
+              It is not a measure of literary worth.
+            </p>
+
+            <div id="communityRanking"></div>
+
+          </article>
+
+
+
+          <article class="panel">
+
+            <p class="eyebrow">EDITOR'S CHOICE</p>
+
+            <h3>Writing quality</h3>
+
+            <p class="muted">
+              A demo list. A real ranking should be reviewed
+              against published criteria by human judges.
+            </p>
+
+            <div id="editorRanking"></div>
+
+          </article>
+
+
+        </div>
+
+
+
+        <div class="section-heading">
+
+          <div>
+
+            <p class="eyebrow">YOUR ACHIEVEMENTS</p>
+
+            <h2>Badges & milestones</h2>
+
+          </div>
+
+        </div>
+
+
+
+        <div id="badgeGrid" class="badge-grid"></div>
+
+
+      </section>
+
+
+
+      <!-- ================= CREATOR OPPORTUNITIES ================= -->
+
+      <section id="page-earnings" class="page">
+
+
+        <div class="page-intro">
+
+          <p class="eyebrow">CREATOR OPPORTUNITIES</p>
+
+          <h1>Turn creativity into opportunity</h1>
+
+          <p class="muted">
+            Explore possible ways writers may earn as InkLearn grows.
+          </p>
+
+        </div>
+
+
+
+        <div class="opportunity-grid">
+
+
+          <article class="panel opportunity">
+
+            <span class="op-icon">🏆</span>
+
+            <h3>Contest prizes</h3>
+
+            <p>
+              Cash awards for eligible contest winners,
+              with transparent rules and judging.
+            </p>
+
+            <span class="pill">Planned</span>
+
+          </article>
+
+
+
+          <article class="panel opportunity">
+
+            <span class="op-icon">📚</span>
+
+            <h3>Paid publications</h3>
+
+            <p>
+              Selected stories and poems may be licensed for a digital magazine.
+            </p>
+
+            <span class="pill">Planned</span>
+
+          </article>
+
+
+
+          <article class="panel opportunity">
+
+            <span class="op-icon">♡</span>
+
+            <h3>Reader support</h3>
+
+            <p>
+              Optional contributions from readers who want to support a writer.
+            </p>
+
+            <span class="pill">Planned</span>
+
+          </article>
+
+
+
+          <article class="panel opportunity">
+
+            <span class="op-icon">✦</span>
+
+            <h3>Premium content</h3>
+
+            <p>
+              Writers may offer optional exclusive collections or serialized work.
+            </p>
+
+            <span class="pill">Planned</span>
+
+          </article>
+
+
+
+          <article class="panel opportunity">
+
+            <span class="op-icon">↗</span>
+
+            <h3>Co-Write revenue</h3>
+
+            <p>
+              Collaborators agree in writing how rights, credit and revenue are shared.
+            </p>
+
+            <span class="pill">Planned</span>
+
+          </article>
+
+
+
+          <article class="panel opportunity">
+
+            <span class="op-icon">✎</span>
+
+            <h3>Writing assignments</h3>
+
+            <p>
+              Future opportunities for commissioned blogs, stories and educational content.
+            </p>
+
+            <span class="pill">Planned</span>
+
+          </article>
+
+
+        </div>
+
+
+
+        <div class="notice warning">
+
+          <strong>Important</strong>
+
+          <span>
+            This prototype does not collect payments, sell subscriptions or distribute prizes.
+            Real-money features need secure payment integration, clear contracts, age eligibility,
+            guardian involvement where required and legal review in India.
+          </span>
+
+        </div>
+
+
+
+        <!-- WRITER VERIFICATION -->
+
+        <div class="panel">
+
+
+          <div class="panel-heading">
+
+            <h3>Writer verification</h3>
+
+            <span id="verificationStatus" class="pill">
+              Not applied
+            </span>
+
+          </div>
+
+
+          <p class="muted">
+            Apply to have a portfolio reviewed.
+            Verification is not for sale.
+          </p>
+
+
+          <form id="verifyForm">
+
+
+            <label>
+
+              Why would you like to be reviewed?
+
+              <textarea
+                id="verifyReason"
+                rows="3"
+                placeholder="Tell us about your writing..."
+                required></textarea>
+
+            </label>
+
+
+            <button class="btn btn-primary" type="submit">
+
+              Submit verification request
+
+            </button>
+
+
+            <p id="verifyMessage" class="form-message"></p>
+
+
+          </form>
+
+
+        </div>
+
+
+
+        <!-- PREMIUM MEMBERSHIP -->
+
+        <div class="panel">
+
+
+          <div class="panel-heading">
+
+            <h3>Premium membership</h3>
+
+            <span class="pill">Optional</span>
+
+          </div>
+
+
+          <p class="muted">
+            Premium is separate from verification and does not certify writing quality.
+            Possible future benefits include advanced portfolio themes and writing analytics.
+          </p>
+
+
+          <button
+            id="premiumBtn"
+            class="btn btn-outline"
+            type="button">
+
+            Preview premium interest
+
+          </button>
+
+
+          <span id="premiumStatus" class="muted"></span>
+
+
+        </div>
+
+
+      </section>
+
+
+
+      <!-- ================= WRITER PROFILE PAGE ================= -->
+
+      <section id="page-profile" class="page">
+
+
+        <div class="page-intro profile-intro">
+
+          <p class="eyebrow">THE WRITER BEHIND THE WORDS</p>
+
+          <h1>Your literary profile</h1>
+
+          <p class="muted">
+            A personal portfolio of the stories, ideas and milestones
+            that make your voice yours.
+          </p>
+
+        </div>
+
+
+
+        <!-- CINEMATIC PROFILE COVER -->
+
+        <div class="profile-cover">
+
+
+          <div class="cover-copy">
+
+            <span class="cover-kicker">
+              INKLEARN · WRITER'S EDITION
+            </span>
+
+
+            <h2>
+              Every page leaves<br>
+              a little of us behind.
+            </h2>
+
+
+            <span class="cover-line"></span>
+
+
+            <p>
+              A collection of thoughts, crafted into words.
+            </p>
+
+          </div>
+
+
+          <span class="cover-ornament" aria-hidden="true">✒</span>
+
+
+        </div>
+
+
+
+        <!-- AUTHOR DETAILS -->
+
+        <div class="profile-hero panel">
+
+
+          <div class="avatar large profile-avatar" id="profileAvatar">
+            A
+          </div>
+
+
+          <div class="profile-details">
+
+            <p class="eyebrow">AUTHOR</p>
+
+            <h2 id="profileName">Writer</h2>
+
+            <p id="profileBio" class="muted">
+              Student writer · Finding my voice.
+            </p>
+
+            <div id="profileBadges" class="inline-badges"></div>
+
+          </div>
+
+
+          <button
+            id="editProfileBtn"
+            class="btn btn-outline"
+            type="button"
+            aria-controls="profileForm">
+
+            Edit profile <span>↗</span>
+
+          </button>
+
+
+        </div>
+
+
+
+        <!-- EDIT PROFILE FORM -->
+
+        <form
+          id="profileForm"
+          class="panel hidden profile-edit-form">
+
+
+          <div class="panel-heading">
+
+            <h3>Edit your profile</h3>
+
+            <span class="pill">Your identity</span>
+
+          </div>
+
+
+          <label>
+
+            Display name
+
+            <input
+              id="profileNameInput"
+              maxlength="40"
+              required>
+
+          </label>
+
+
+          <label>
+
+            Short bio
+
+            <textarea
+              id="profileBioInput"
+              rows="3"
+              maxlength="180"
+              placeholder="A little about the writer behind the words..."></textarea>
+
+          </label>
+
+
+          <button class="btn btn-primary" type="submit">
+
+            Save profile
+
+          </button>
+
+
+        </form>
+
+
+
+        <!-- PROFILE STATISTICS -->
+
+        <div class="profile-stat-grid">
+
+
+          <article class="profile-stat">
+
+            <span>Published works</span>
+
+            <strong id="profilePublishedCount">0</strong>
+
+            <small>Pieces shared</small>
+
+          </article>
+
+
+
+          <article class="profile-stat">
+
+            <span>Words published</span>
+
+            <strong id="profileWordsCount">0</strong>
+
+            <small>Your words in the world</small>
+
+          </article>
+
+
+
+          <article class="profile-stat">
+
+            <span>Collaborations</span>
+
+            <strong id="profileCollaborationsCount">0</strong>
+
+            <small>Stories made together</small>
+
+          </article>
+
+
+
+          <article class="profile-stat">
+
+            <span>Achievements</span>
+
+            <strong id="profileAchievementsCount">0</strong>
+
+            <small>Milestones earned</small>
+
+          </article>
+
+
+        </div>
+
+
+
+        <!-- PUBLISHED WORK -->
+
+        <div class="profile-section-title">
+
+          <div>
+
+            <p class="eyebrow">FROM YOUR DESK</p>
+
+            <h2>Published writing</h2>
+
+            <p class="muted">
+              The work you've chosen to share with the community.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div id="profileWorks" class="work-grid"></div>
+
+
+
+        <!-- COLLABORATIONS -->
+
+        <div class="profile-section-title">
+
+          <div>
+
+            <p class="eyebrow">MADE TOGETHER</p>
+
+            <h2>Collaborations</h2>
+
+            <p class="muted">
+              Creative projects where your ideas meet someone else's.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div id="profileCollaborations" class="profile-collaboration-list"></div>
+
+
+
+        <!-- VERIFICATION -->
+
+        <div class="panel profile-verification">
+
+
+          <div class="panel-heading">
+
+
+            <div>
+
+              <p class="eyebrow">AUTHENTICITY & TRUST</p>
+
+              <h3>Writer verification</h3>
+
+            </div>
+
+
+            <span id="profileVerifyStatus" class="pill">
+              Not applied
+            </span>
+
+
+          </div>
+
+
+          <p class="muted">
+            Your application status appears here.
+            Verification is based on an authentic review,
+            never on paid membership.
+          </p>
+
+
+          <button
+            class="btn btn-outline"
+            type="button"
+            data-go="earnings">
+
+            View verification details
+
+          </button>
+
+
+        </div>
+
+
+      </section>
+
+
+
+      <!-- ================= FOOTER ================= -->
+
+      <footer class="footer">
+
+        InkLearn · Learn. Write. Collaborate. Inspire.
+
+        <span>Built for the love of words.</span>
+
+      </footer>
+
+
+    </main>
+
+  </div>
+
+
+
+  <!-- ================= DIALOGS ================= -->
+
+
+  <!-- READING DIALOG -->
+
+  <dialog
+    id="workDialog"
+    class="modal"
+    aria-labelledby="workDialogTitle">
+
+
+    <div class="modal-head">
+
+      <button
+        class="icon-button close-dialog"
+        type="button"
+        aria-label="Close">
+
+        ×
+
+      </button>
+
+      <span class="eyebrow">READING ROOM</span>
+
+    </div>
+
+
+    <div id="workDialogContent" tabindex="-1"></div>
+
+
+  </dialog>
+
+
+
+  <!-- SUGGESTION DIALOG -->
+
+  <dialog
+    id="suggestDialog"
+    class="modal"
+    aria-labelledby="suggestDialogTitle">
+
+
+    <div class="modal-head">
+
+      <h3 id="suggestDialogTitle">
+        Suggest an improvement
+      </h3>
+
+
+      <button
+        class="icon-button close-dialog"
+        type="button"
+        aria-label="Close">
+
+        ×
+
+      </button>
+
+    </div>
+
+
+
+    <form id="suggestForm">
+
+
+      <input id="suggestWorkId" type="hidden">
+
+
+      <label>
+
+        Original sentence or passage
+
+        <input
+          id="suggestExcerpt"
+          maxlength="300"
+          placeholder="Paste a short excerpt"
+          required>
+
+      </label>
+
+
+
+      <label>
+
+        Your suggestion
+
+        <textarea
+          id="suggestText"
+          rows="4"
+          placeholder="Offer a specific, respectful improvement..."
+          required></textarea>
+
+      </label>
+
+
+
+      <button class="btn btn-primary" type="submit">
+
+        Send suggestion
+
+      </button>
+
+
+    </form>
+
+
+  </dialog>
+
+
+
+  <!-- COLLABORATION REQUEST DIALOG -->
+
+  <dialog
+    id="requestDialog"
+    class="modal"
+    aria-labelledby="requestDialogTitle">
+
+
+    <div class="modal-head">
+
+      <h3 id="requestDialogTitle">
+        Request to collaborate
+      </h3>
+
+
+      <button
+        class="icon-button close-dialog"
+        type="button"
+        aria-label="Close">
+
+        ×
+
+      </button>
+
+    </div>
+
+
+
+    <form id="requestForm">
+
+
+      <input id="requestProjectId" type="hidden">
+
+
+      <label>
+
+        Why would you like to join?
+
+        <textarea
+          id="requestNote"
+          rows="4"
+          placeholder="Share your idea and what you could contribute..."
+          required></textarea>
+
+      </label>
+
+
+
+      <button class="btn btn-primary" type="submit">
+
+        Send request
+
+      </button>
+
+
+    </form>
+
+
+  </dialog>
+
+
+
+  <!-- TOAST NOTIFICATION -->
+
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true">
+
+  </div>
+
+
+
+  <!-- JAVASCRIPT -->
+
+  <script type="module" src="script.js"></script>
+
+
+  <!-- TOP AVATAR PROFILE NAVIGATION -->
+
+  <script>
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const topAvatar = document.getElementById("topAvatar");
+
+      const profileNavButton = document.querySelector(
+        '#sideNav [data-page="profile"]'
+      );
+
+
+      if (topAvatar && profileNavButton) {
+
+        topAvatar.addEventListener("click", () => {
+
+          profileNavButton.click();
+
+        });
+
+      }
+
+    });
+
+  </script>
+
+
+</body>
+</html>
